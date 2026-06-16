@@ -10,6 +10,8 @@ CourseForge is a full-stack AI platform that creates personalized multi-week cod
 
 ![CourseForge Demo](video/AI_course_generator.gif)
 
+> 📥 **Download the full demo video (MP4)** [Download the MP4 demo](video/AI_course_generator.mp4)
+
 ---
 
 ## ✨ Features
