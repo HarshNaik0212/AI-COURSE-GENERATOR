@@ -8,11 +8,7 @@ CourseForge is a full-stack AI platform that creates personalized multi-week cod
 
 ## 🎬 Demo
 
-<video src="video/AI_course_generator.mp4" controls width="100%">
-  <p>Your browser doesn't support HTML5 video. <a href="video/AI_course_generator.mp4">Download the demo video</a>.</p>
-</video>
-
-> 📽️ **Can't see the video?** [Click here to watch the demo](video/AI_course_generator.mp4)
+![CourseForge Demo](video/AI_course_generator.gif)
 
 ---
 
@@ -241,7 +237,7 @@ COURSEFORGE/
 │   └── qwen-triage.yml
 ├── Research Papers/                  # Reference AI research (PDFs)
 ├── video/                           # Demo video
-│   └── AI_course_generator.mp4      # Project walkthrough demo
+│   └── AI_course_generator.gif      # Project walkthrough demo
 ├── .gitignore
 └── README.md
 ```
