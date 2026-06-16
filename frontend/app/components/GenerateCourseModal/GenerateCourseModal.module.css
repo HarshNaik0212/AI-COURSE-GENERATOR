@@ -1,0 +1,550 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.modal {
+  background: var(--white);
+  border: 3px solid var(--black);
+  box-shadow: 8px 8px 0px var(--black);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 2px solid var(--black);
+  background: var(--yellow) !important;
+  color: var(--black);
+}
+
+.modalTitle {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0;
+  color: var(--black);
+}
+
+.closeBtn {
+  background: transparent !important;
+  border: 2px solid var(--black);
+  color: var(--black) !important;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: var(--transition);
+  font-family: var(--font-mono);
+}
+
+.closeBtn:hover:not(:disabled) {
+  background: var(--black) !important;
+  color: var(--yellow) !important;
+}
+
+.closeBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.modalBody {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--yellow-light) !important;
+  border-top: 2px solid var(--black);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--black);
+  text-transform: uppercase;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  border: 2px solid var(--black);
+  background: var(--white);
+  color: var(--black);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  box-shadow: 3px 3px 0px var(--yellow);
+}
+
+.input:disabled {
+  background: var(--gray);
+  cursor: not-allowed;
+}
+
+.textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  border: 2px solid var(--black);
+  background: var(--white);
+  color: var(--black);
+  outline: none;
+  transition: var(--transition);
+  resize: vertical;
+  min-height: 80px;
+}
+
+.textarea:focus {
+  box-shadow: 3px 3px 0px var(--yellow);
+}
+
+.textarea:disabled {
+  background: var(--gray);
+  cursor: not-allowed;
+}
+
+/* Duration input */
+.durationContainer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.durationInput {
+  width: 50px;
+  padding: 10px 8px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  border: 2px solid var(--black);
+  background: var(--white);
+  color: var(--black);
+  outline: none;
+  transition: var(--transition);
+}
+
+.durationInput:focus {
+  box-shadow: 2px 2px 0px var(--yellow);
+}
+
+.durationInput:disabled {
+  background: var(--gray);
+  cursor: not-allowed;
+}
+
+.durationInput.inputError {
+  border-color: var(--danger);
+  background-color: var(--yellow-light);
+}
+
+.durationSelect {
+  flex: 1;
+  max-width: 140px;
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  border: 2px solid var(--black);
+  background: var(--white);
+  color: var(--black);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23000' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  transition: var(--transition);
+}
+
+.durationSelect:hover:not(:disabled) {
+  background-color: var(--yellow-light);
+}
+
+.durationSelect:focus {
+  box-shadow: 2px 2px 0px var(--yellow);
+}
+
+.durationSelect:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--gray);
+}
+
+.durationHint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--black);
+  opacity: 0.6;
+  margin: 4px 0 0 0;
+}
+
+.errorText {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--danger);
+  margin: 4px 0 0 0;
+  font-weight: 600;
+}
+
+.options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.optionBtn {
+  flex: 1;
+  min-width: 60px;
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  background: var(--white) !important;
+  color: var(--black);
+  border: 2px solid var(--black);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.optionBtn:hover:not(:disabled) {
+  background: var(--yellow) !important;
+  box-shadow: 3px 3px 0px var(--black);
+  transform: translate(-1px, -1px);
+}
+
+.optionBtn.selected {
+  background: var(--yellow) !important;
+  color: var(--black) !important;
+  box-shadow: 3px 3px 0px var(--black);
+}
+
+.optionBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.goalsInput {
+  width: 100%;
+}
+
+.goalsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.goalTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  background: var(--yellow) !important;
+  color: var(--black) !important;
+  border: 2px solid var(--black);
+  box-shadow: 2px 2px 0px var(--black);
+}
+
+.goalTag button {
+  background: transparent;
+  border: none;
+  color: var(--black);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.goalTag button:hover:not(:disabled) {
+  opacity: 1;
+}
+
+.goalTag button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.modalFooter {
+  padding: 20px 24px;
+  border-top: 2px solid var(--black);
+  background: var(--yellow-light) !important;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.submitBtn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 12px 24px;
+  background: var(--yellow) !important;
+  color: var(--black) !important;
+  border: 2px solid var(--black);
+  box-shadow: 4px 4px 0px var(--black);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.submitBtn:hover:not(:disabled) {
+  box-shadow: 6px 6px 0px var(--black);
+  transform: translate(-2px, -2px);
+  background: var(--yellow-light) !important;
+}
+
+.submitBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--gray) !important;
+}
+
+/* Scrollbar styling */
+.modal::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal::-webkit-scrollbar-track {
+  background: var(--white);
+  border-left: 2px solid var(--black);
+}
+
+.modal::-webkit-scrollbar-thumb {
+  background: var(--yellow);
+}
+
+.modal::-webkit-scrollbar-thumb:hover {
+  background: var(--yellow-light);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .modalOverlay {
+    padding: 16px;
+  }
+
+  .modal {
+    max-width: 90vw;
+    max-height: 85vh;
+    box-shadow: 6px 6px 0px var(--black);
+  }
+
+  .modalHeader {
+    padding: 16px 20px;
+  }
+
+  .modalTitle {
+    font-size: 16px;
+  }
+
+  .closeBtn {
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+  }
+
+  .modalBody {
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .label {
+    font-size: 9px;
+  }
+
+  .input {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .textarea {
+    padding: 10px 14px;
+    font-size: 12px;
+    min-height: 70px;
+  }
+
+  .durationContainer {
+    gap: 6px;
+  }
+
+  .durationInput {
+    width: 45px;
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+
+  .durationSelect {
+    max-width: 120px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .options {
+    gap: 6px;
+  }
+
+  .optionBtn {
+    padding: 8px 12px;
+    font-size: 9px;
+    min-width: 50px;
+  }
+
+  .modalFooter {
+    padding: 16px 20px;
+  }
+
+  .submitBtn {
+    padding: 10px 20px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modalOverlay {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .modal {
+    max-width: 100%;
+    max-height: 90vh;
+    width: 100%;
+    box-shadow: 4px 4px 0px var(--black);
+  }
+
+  .modalHeader {
+    padding: 14px 16px;
+  }
+
+  .modalTitle {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .closeBtn {
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+  }
+
+  .modalBody {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .label {
+    font-size: 8px;
+  }
+
+  .input {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+
+  .textarea {
+    padding: 9px 12px;
+    font-size: 11px;
+    min-height: 60px;
+  }
+
+  .durationContainer {
+    gap: 5px;
+  }
+
+  .durationInput {
+    width: 40px;
+    padding: 7px 5px;
+    font-size: 12px;
+  }
+
+  .durationSelect {
+    max-width: 110px;
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+
+  .durationHint {
+    font-size: 9px;
+  }
+
+  .errorText {
+    font-size: 9px;
+  }
+
+  .options {
+    gap: 5px;
+  }
+
+  .optionBtn {
+    padding: 7px 10px;
+    font-size: 8px;
+    min-width: 45px;
+    flex: 1;
+  }
+
+  .goalTag {
+    padding: 5px 10px;
+    font-size: 9px;
+  }
+
+  .goalTag button {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .modalFooter {
+    padding: 14px 16px;
+  }
+
+  .submitBtn {
+    padding: 9px 16px;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+}

@@ -1,0 +1,253 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px 16px;
+  position: relative;
+}
+
+/* Close Button (Mobile Only) */
+.closeBtn {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  background: var(--white);
+  border: 2px solid var(--black);
+  box-shadow: 3px 3px 0px var(--black);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  z-index: 10;
+}
+
+.closeBtn:hover {
+  background: var(--yellow);
+}
+
+@media (max-width: 768px) {
+  .closeBtn {
+    display: flex;
+  }
+}
+
+/* Logo */
+.logo {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  padding-right: 44px;
+}
+
+@media (max-width: 768px) {
+  .logo {
+    padding-right: 50px;
+  }
+}
+
+.logo a {
+  color: var(--black);
+  text-decoration: none;
+}
+
+/* User Info */
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.userName {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.userEmail {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.skillBadge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 4px 8px;
+  border: 2px solid var(--black);
+  background-color: var(--yellow);
+  width: fit-content;
+  box-shadow: 3px 3px 0px var(--black);
+}
+
+/* Streak Badge */
+.streakBadge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 8px 12px;
+  border: 2px solid var(--black);
+  background-color: var(--black);
+  color: var(--yellow);
+  margin-bottom: 32px;
+  box-shadow: 4px 4px 0px var(--black);
+}
+
+/* Navigation */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.navLink {
+  text-decoration: none;
+  color: var(--black);
+}
+
+.navItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: var(--transition);
+}
+
+.navItem:hover {
+  background-color: var(--yellow-light);
+  border-color: var(--black);
+}
+
+.navIcon {
+  font-size: 8px;
+  opacity: 0.5;
+}
+
+.navLabel {
+  flex: 1;
+}
+
+.navItem.active {
+  background-color: var(--yellow);
+  border-color: var(--black);
+  box-shadow: 4px 4px 0px var(--black);
+  transform: translate(-2px, -2px);
+}
+
+.navItem.active .navIcon {
+  opacity: 1;
+}
+
+.activeIndicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: var(--black);
+}
+
+.navItem.active .activeIndicator {
+  background-color: var(--black);
+}
+
+/* Model Status */
+.statusBox {
+  margin-top: auto;
+  padding: 12px;
+  border: 2px solid var(--black);
+  background-color: var(--yellow-light);
+  box-shadow: 3px 3px 0px var(--black);
+}
+
+.statusHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.statusDot {
+  font-size: 8px;
+}
+
+.statusDot.online {
+  color: var(--black);
+  animation: pulse 2s infinite;
+}
+
+.statusDot.offline {
+  color: var(--black);
+  opacity: 0.4;
+}
+
+.statusText {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.statusInfo {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  opacity: 0.6;
+}
+
+/* Sign Out */
+.signOutBtn {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 2px solid var(--black);
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 3px 3px 0px var(--black);
+}
+
+.signOutBtn:hover {
+  background: var(--yellow);
+  color: var(--black);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--black);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .sidebar {
+    padding: 20px 16px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .navItem {
+    padding: 14px 16px;
+  }
+}

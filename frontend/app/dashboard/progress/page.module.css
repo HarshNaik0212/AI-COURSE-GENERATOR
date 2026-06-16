@@ -1,0 +1,759 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Section */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 6px 12px;
+  background: var(--yellow);
+  border: 2px solid var(--black);
+  box-shadow: 3px 3px 0px var(--black);
+  width: fit-content;
+  transform: rotate(-1deg);
+}
+
+.labelIcon {
+  font-size: 10px;
+}
+
+/* Stats Grid */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.statBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border: 3px solid var(--black);
+  box-shadow: 6px 6px 0px var(--black);
+  background-color: var(--white);
+  transition: var(--transition);
+}
+
+.statBox:hover {
+  box-shadow: 8px 8px 0px var(--black);
+  transform: translate(-2px, -2px);
+}
+
+.statLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--black);
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.statValue {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 700;
+}
+
+/* Calendar */
+.calendarCard {
+  padding: 24px;
+  border: 2px solid var(--black);
+  box-shadow: 6px 6px 0px var(--black);
+  background-color: var(--white);
+  overflow-x: auto;
+}
+
+.monthLabels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-left: 30px;
+}
+
+.monthLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--black);
+  opacity: 0.4;
+}
+
+.monthLabel.currentMonth {
+  opacity: 1;
+  font-weight: 700;
+  color: var(--black);
+  background: var(--yellow);
+  padding: 2px 4px;
+}
+
+.calendarGrid {
+  display: flex;
+  gap: 3px;
+}
+
+.weekColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.calendarDay {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--black);
+  background-color: var(--white);
+}
+
+.calendarDay.studied {
+  background-color: var(--yellow);
+  border-color: var(--black);
+  box-shadow: 1px 1px 0px var(--black);
+}
+
+.calendarDay.today {
+  border-width: 3px;
+  border-color: var(--black);
+  box-shadow: 0 0 0 2px var(--yellow);
+}
+
+.dayLabels {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  position: absolute;
+  left: 0;
+  top: 40px;
+}
+
+.dayLabels span {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.5;
+}
+
+/* Course Progress */
+.coursesList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.courseCard {
+  padding: 24px;
+  border: 2px solid var(--black);
+  box-shadow: 4px 4px 0px var(--black);
+  background-color: var(--white);
+}
+
+.courseHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.courseName {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.courseTopic {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--black);
+  background: var(--yellow-light);
+  padding: 3px 8px;
+  border: 1px solid var(--black);
+}
+
+.courseProgressBar {
+  height: 10px;
+  border: 2px solid var(--black);
+  background-color: var(--white);
+  margin-bottom: 8px;
+}
+
+.courseProgressFill {
+  height: 100%;
+  background-color: var(--yellow);
+}
+
+.courseProgressText {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--black);
+  opacity: 0.6;
+}
+
+.weekBreakdown {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px solid var(--black);
+}
+
+.weekItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.weekNum {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  width: 20px;
+}
+
+.weekMiniBar {
+  width: 60px;
+  height: 6px;
+  border: 2px solid var(--black);
+  background-color: var(--white);
+}
+
+.weekMiniFill {
+  height: 100%;
+  background-color: var(--yellow);
+}
+
+.weekTestScore {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--black);
+  opacity: 0.6;
+  background: var(--yellow-light);
+  padding: 2px 6px;
+  border: 1px solid var(--black);
+}
+
+/* Concept Mastery */
+.conceptControls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.filterBtns {
+  display: flex;
+  gap: 8px;
+}
+
+.filterBtn {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 8px 16px;
+  background-color: var(--white);
+  color: var(--black);
+  border: 2px solid var(--black);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filterBtn:hover {
+  box-shadow: 2px 2px 0px var(--black);
+  transform: translate(-1px, -1px);
+}
+
+.filterBtn.active {
+  background-color: var(--yellow);
+  color: var(--black);
+  box-shadow: 3px 3px 0px var(--black);
+  transform: translate(-1px, -1px);
+}
+
+.sortToggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.sortToggle input {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--black);
+  cursor: pointer;
+}
+
+.conceptList {
+  padding: 20px;
+  border: 2px solid var(--black);
+  box-shadow: 4px 4px 0px var(--black);
+  background-color: var(--white);
+  min-height: 100px;
+}
+
+.conceptRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 2px solid var(--black);
+}
+
+.conceptRow:last-child {
+  border-bottom: none;
+}
+
+.conceptName {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  width: 100px;
+}
+
+.conceptBar {
+  flex: 1;
+  height: 8px;
+  border: 2px solid var(--black);
+  background-color: var(--white);
+}
+
+.conceptFill {
+  height: 100%;
+  background-color: var(--yellow);
+}
+
+.conceptFill.weak {
+  background-color: var(--yellow-light);
+  opacity: 0.8;
+}
+
+.conceptPercent {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  width: 40px;
+  text-align: right;
+}
+
+.conceptPracticed {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: 0.6;
+  width: 100px;
+}
+
+/* Quiz History */
+.quizTabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.quizTab {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 8px 16px;
+  background-color: var(--white);
+  color: var(--black);
+  border: 2px solid var(--black);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.quizTab:hover {
+  box-shadow: 2px 2px 0px var(--black);
+  transform: translate(-1px, -1px);
+}
+
+.quizTab.active {
+  background-color: var(--yellow);
+  color: var(--black);
+  box-shadow: 3px 3px 0px var(--black);
+  transform: translate(-1px, -1px);
+}
+
+.loadingMessage,
+.emptyQuizMessage,
+.emptyConceptMessage {
+  padding: 40px 20px;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--black);
+  border: 2px dashed var(--black);
+  background: var(--yellow-light);
+}
+
+.quizTable {
+  border: 2px solid var(--black);
+  min-height: 150px;
+}
+
+.tableHeader,
+.tableRow {
+  display: grid;
+  grid-template-columns: 100px 100px 80px 60px 80px;
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.tableHeader {
+  background-color: var(--black);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.tableRow {
+  border-top: 1px solid var(--black);
+}
+
+.passed {
+  color: var(--black);
+  font-weight: 700;
+  background: var(--yellow);
+  padding: 2px 8px;
+  border: 1px solid var(--black);
+}
+
+.failed {
+  color: var(--black);
+  font-weight: 700;
+  opacity: 0.5;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .statBox {
+    padding: 20px;
+  }
+
+  .statValue {
+    font-size: 28px;
+  }
+
+  .weekBreakdown {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .calendarCard {
+    padding: 16px;
+  }
+
+  .conceptControls {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .conceptRow {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tableHeader,
+  .tableRow {
+    grid-template-columns: 80px 80px 60px 50px 60px;
+    font-size: 10px;
+    padding: 10px 12px;
+  }
+}
+
+/* Additional responsive enhancements */
+@media (max-width: 768px) {
+  .page {
+    gap: 24px;
+  }
+
+  .section {
+    gap: 12px;
+  }
+
+  .sectionLabel {
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+
+  .statsGrid {
+    gap: 12px;
+  }
+
+  .statBox {
+    padding: 16px;
+  }
+
+  .statLabel {
+    font-size: 9px;
+  }
+
+  .statValue {
+    font-size: 24px;
+  }
+
+  .calendarCard {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .calendarGrid {
+    min-width: fit-content;
+  }
+
+  .coursesList {
+    gap: 12px;
+  }
+
+  .courseCard {
+    padding: 16px;
+  }
+
+  .courseName {
+    font-size: 16px;
+  }
+
+  .courseTopic {
+    font-size: 10px;
+  }
+
+  .courseProgressBar {
+    height: 8px;
+  }
+
+  .courseProgressText {
+    font-size: 10px;
+  }
+
+  .weekBreakdown {
+    gap: 12px;
+  }
+
+  .weekItem {
+    gap: 6px;
+  }
+
+  .weekNum {
+    font-size: 9px;
+    width: 18px;
+  }
+
+  .weekMiniBar {
+    width: 50px;
+    height: 5px;
+  }
+
+  .weekTestScore {
+    font-size: 8px;
+    padding: 2px 5px;
+  }
+
+  .conceptList {
+    padding: 16px;
+  }
+
+  .conceptName {
+    width: 80px;
+    font-size: 10px;
+  }
+
+  .conceptBar {
+    height: 6px;
+  }
+
+  .conceptFill {
+    height: 100%;
+  }
+
+  .conceptPercent {
+    width: 35px;
+    font-size: 10px;
+  }
+
+  .conceptPracticed {
+    font-size: 9px;
+    width: 80px;
+  }
+
+  .quizTabs {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .quizTab {
+    font-size: 9px;
+    padding: 6px 12px;
+    flex: 1;
+    text-align: center;
+    min-width: 100px;
+  }
+
+  .loadingMessage,
+  .emptyQuizMessage,
+  .emptyConceptMessage {
+    padding: 30px 16px;
+    font-size: 12px;
+  }
+
+  .quizTable {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tableHeader,
+  .tableRow {
+    min-width: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    gap: 20px;
+  }
+
+  .sectionLabel {
+    font-size: 9px;
+    padding: 4px 8px;
+  }
+
+  .statBox {
+    padding: 14px;
+  }
+
+  .statLabel {
+    font-size: 8px;
+  }
+
+  .statValue {
+    font-size: 20px;
+  }
+
+  .calendarCard {
+    padding: 12px;
+  }
+
+  .monthLabels {
+    padding-left: 26px;
+    font-size: 8px;
+  }
+
+  .calendarDay {
+    width: 10px;
+    height: 10px;
+  }
+
+  .dayLabels span {
+    font-size: 7px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .courseCard {
+    padding: 14px;
+  }
+
+  .courseName {
+    font-size: 14px;
+  }
+
+  .courseTopic {
+    font-size: 9px;
+  }
+
+  .courseProgressText {
+    font-size: 9px;
+  }
+
+  .weekBreakdown {
+    gap: 10px;
+  }
+
+  .weekNum {
+    font-size: 8px;
+    width: 16px;
+  }
+
+  .weekMiniBar {
+    width: 40px;
+  }
+
+  .weekTestScore {
+    font-size: 7px;
+    padding: 2px 4px;
+  }
+
+  .conceptList {
+    padding: 12px;
+  }
+
+  .conceptName {
+    width: 70px;
+    font-size: 9px;
+  }
+
+  .conceptPercent {
+    width: 30px;
+    font-size: 9px;
+  }
+
+  .conceptPracticed {
+    font-size: 8px;
+    width: 70px;
+  }
+
+  .quizTab {
+    font-size: 8px;
+    padding: 5px 10px;
+  }
+
+  .loadingMessage,
+  .emptyQuizMessage,
+  .emptyConceptMessage {
+    padding: 24px 12px;
+    font-size: 11px;
+  }
+
+  .tableHeader,
+  .tableRow {
+    grid-template-columns: 70px 70px 50px 45px 50px;
+    font-size: 9px;
+    padding: 8px 10px;
+  }
+
+  .passed,
+  .failed {
+    font-size: 9px;
+    padding: 1px 6px;
+  }
+}

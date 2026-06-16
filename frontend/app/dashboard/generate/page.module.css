@@ -1,0 +1,669 @@
+.page {
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+}
+
+.loading {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+/* Section Label */
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.labelIcon {
+  font-size: 10px;
+}
+
+/* Form View */
+.formView {
+  width: 100%;
+  max-width: 500px;
+}
+
+.formCard {
+  padding: 32px;
+  border: 3px solid var(--black);
+  box-shadow: 8px 8px 0px var(--black);
+  background-color: var(--white);
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  opacity: 0.6;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  border: 2px solid var(--black);
+  background-color: var(--white);
+  color: var(--black);
+}
+
+.input::placeholder {
+  color: var(--black);
+  opacity: 0.4;
+}
+
+.input:focus {
+  outline: none;
+  box-shadow: 4px 4px 0px var(--black);
+}
+
+.options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.optionBtn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 12px 20px;
+  background-color: var(--white);
+  color: var(--black);
+  border: 2px solid var(--black);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.optionBtn:hover {
+  box-shadow: 2px 2px 0px var(--black);
+}
+
+.optionBtn.selected {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.goalsInput {
+  margin-bottom: 8px;
+}
+
+.goalsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.goalTag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 6px 12px;
+  border: 2px solid var(--black);
+  background-color: var(--white);
+}
+
+.goalTag button {
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.submitBtn {
+  width: 100%;
+  padding: 16px 24px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  background-color: var(--black);
+  color: var(--white);
+  border: 2px solid var(--black);
+  box-shadow: 4px 4px 0px var(--black);
+  cursor: pointer;
+  margin-top: 8px;
+  transition: var(--transition);
+}
+
+.submitBtn:hover:not(:disabled) {
+  box-shadow: 6px 6px 0px var(--black);
+}
+
+.submitBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Generation View */
+.generationView {
+  width: 100%;
+}
+
+.courseTopic {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.progressInfo {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+  opacity: 0.6;
+}
+
+/* Progress Bar */
+.progressBarContainer {
+  margin-bottom: 32px;
+  padding: 24px;
+  border: 3px solid var(--black);
+  box-shadow: 6px 6px 0px var(--black);
+  background-color: var(--white);
+}
+
+.progressLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.progressLabel span:first-child {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.progressLabel span:last-child {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.progressBar {
+  width: 100%;
+  height: 20px;
+  background: #e0e0e0;
+  border: 2px solid var(--black);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--black);
+  transition: width 0.3s ease;
+}
+
+.progressDetails {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progressDetails span:first-child {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.currentStage {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--black);
+  background: var(--gray);
+  padding: 4px 8px;
+  border: 1px solid var(--black);
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.weekColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weekHeader {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 8px;
+  border: 2px solid var(--black);
+  background-color: var(--white);
+  text-align: center;
+}
+
+.daysGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dayCell {
+  padding: 12px;
+  border: 2px solid var(--black);
+  background-color: var(--white);
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.dayCell.completed {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.dayTitle {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.dayCell.generating {
+  border-style: dashed;
+  animation: borderPulse 1s infinite;
+}
+
+.dayCell.pending {
+  border-style: dashed;
+  opacity: 0.5;
+}
+
+.lockedIcon {
+  font-size: 12px;
+}
+
+.pulseAnimation {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  animation: textPulse 0.5s infinite;
+}
+
+@keyframes borderPulse {
+  0%, 100% { border-color: var(--black); }
+  50% { border-color: transparent; }
+}
+
+@keyframes textPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Success Box */
+.successBox {
+  padding: 32px;
+  border: 3px solid var(--black);
+  box-shadow: 8px 8px 0px var(--black);
+  background-color: var(--white);
+  text-align: center;
+}
+
+.successTitle {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.successText {
+  font-family: var(--font-body);
+  font-size: 14px;
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
+
+.startBtn {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 14px 32px;
+  background-color: var(--black);
+  color: var(--white);
+  border: 2px solid var(--black);
+  box-shadow: 4px 4px 0px var(--black);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.startBtn:hover {
+  box-shadow: 6px 6px 0px var(--black);
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .skeletonGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .formCard {
+    padding: 20px;
+  }
+
+  .skeletonGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .courseTopic {
+    font-size: 24px;
+  }
+
+  .optionBtn {
+    padding: 10px 16px;
+    font-size: 10px;
+  }
+}
+
+/* Additional responsive enhancements */
+@media (max-width: 768px) {
+  .page {
+    padding-top: 16px;
+  }
+
+  .sectionLabel {
+    font-size: 10px;
+    margin-bottom: 12px;
+  }
+
+  .formView {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+
+  .formCard {
+    padding: 24px;
+    box-shadow: 6px 6px 0px var(--black);
+  }
+
+  .field {
+    margin-bottom: 16px;
+  }
+
+  .label {
+    font-size: 9px;
+    margin-bottom: 6px;
+  }
+
+  .input {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  .options {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .optionBtn {
+    flex: 1;
+    min-width: calc(50% - 4px);
+    padding: 10px 16px;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .goalsList {
+    gap: 6px;
+  }
+
+  .goalTag {
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+
+  .submitBtn {
+    padding: 14px 20px;
+    font-size: 12px;
+  }
+
+  .generationView {
+    padding: 0 16px;
+  }
+
+  .progressBarContainer {
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .progressLabel span {
+    font-size: 10px;
+  }
+
+  .progressLabel span:last-child {
+    font-size: 12px;
+  }
+
+  .progressBar {
+    height: 16px;
+  }
+
+  .progressDetails span {
+    font-size: 9px;
+  }
+
+  .currentStage {
+    font-size: 9px;
+    padding: 3px 6px;
+  }
+
+  .skeletonGrid {
+    gap: 12px;
+  }
+
+  .weekHeader {
+    font-size: 9px;
+    padding: 6px;
+  }
+
+  .daysGrid {
+    gap: 4px;
+  }
+
+  .dayCell {
+    padding: 10px;
+    min-height: 40px;
+  }
+
+  .dayTitle {
+    font-size: 8px;
+  }
+
+  .pulseAnimation {
+    font-size: 12px;
+  }
+
+  .successBox {
+    padding: 24px;
+  }
+
+  .successTitle {
+    font-size: 24px;
+  }
+
+  .successText {
+    font-size: 12px;
+  }
+
+  .startBtn {
+    padding: 12px 28px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding-top: 12px;
+  }
+
+  .formView {
+    padding: 0 12px;
+  }
+
+  .formCard {
+    padding: 20px;
+    box-shadow: 4px 4px 0px var(--black);
+  }
+
+  .label {
+    font-size: 8px;
+  }
+
+  .input {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .optionBtn {
+    min-width: 100%;
+    padding: 8px 14px;
+    font-size: 9px;
+  }
+
+  .goalTag {
+    font-size: 9px;
+    padding: 4px 8px;
+  }
+
+  .submitBtn {
+    padding: 12px 16px;
+    font-size: 11px;
+  }
+
+  .courseTopic {
+    font-size: 20px;
+  }
+
+  .progressInfo {
+    font-size: 10px;
+  }
+
+  .progressBarContainer {
+    padding: 16px;
+  }
+
+  .progressLabel span {
+    font-size: 9px;
+  }
+
+  .progressLabel span:last-child {
+    font-size: 11px;
+  }
+
+  .progressBar {
+    height: 14px;
+  }
+
+  .progressDetails span {
+    font-size: 8px;
+  }
+
+  .currentStage {
+    font-size: 8px;
+    padding: 2px 5px;
+  }
+
+  .weekHeader {
+    font-size: 8px;
+  }
+
+  .dayCell {
+    padding: 8px;
+    min-height: 35px;
+  }
+
+  .dayTitle {
+    font-size: 7px;
+  }
+
+  .pulseAnimation {
+    font-size: 11px;
+  }
+
+  .successBox {
+    padding: 20px;
+  }
+
+  .successTitle {
+    font-size: 20px;
+  }
+
+  .successText {
+    font-size: 11px;
+  }
+
+  .startBtn {
+    padding: 10px 24px;
+    font-size: 11px;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .formCard {
+    padding: 16px;
+  }
+
+  .input {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .optionBtn {
+    padding: 6px 12px;
+    font-size: 8px;
+  }
+
+  .submitBtn {
+    padding: 10px 14px;
+    font-size: 10px;
+  }
+
+  .courseTopic {
+    font-size: 18px;
+  }
+
+  .successTitle {
+    font-size: 18px;
+  }
+}

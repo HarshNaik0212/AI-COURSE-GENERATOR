@@ -1,0 +1,68 @@
+services:
+  # ── Backend (Django + Daphne) ────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file:
+      - ./backend/.env
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings.development
+      - ALLOWED_HOSTS=localhost,127.0.0.1,backend,nginx,0.0.0.0
+      - CORS_EXTRA_ORIGINS=http://localhost,http://localhost:80,http://frontend:3000
+      - SECURE_SSL_REDIRECT=False
+      - LOG_DIR=/app/logs
+    volumes:
+      - backend_media:/app/media
+      - backend_logs:/app/logs
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  # ── Frontend (Next.js) ─────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_test_dHJ1ZS10ZWFsLTg4LmNsZXJrLmFjY291bnRzLmRldiQ"
+    environment:
+      - NEXT_PUBLIC_API_URL=
+      - NEXT_PUBLIC_WS_URL=
+      - NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_dHJ1ZS10ZWFsLTg4LmNsZXJrLmFjY291bnRzLmRldiQ
+      - CLERK_SECRET_KEY=sk_test_Kvy7TmZX98zvenwseUkN2kZhfjOPSlPhssIgnRnCK4
+    expose:
+      - "3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # ── Nginx (Reverse Proxy) ──────────────────────────────────
+  nginx:
+    build:
+      context: ./docker/nginx
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - backend
+    restart: unless-stopped
+
+  # ── ngrok (Public Tunnel) ──────────────────────────────────
+  ngrok:
+    image: ngrok/ngrok:latest
+    command:
+      - "http"
+      - "nginx:80"
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
+    ports:
+      - "4040:4040"
+    depends_on:
+      - nginx
+    restart: unless-stopped
+
+volumes:
+  backend_media:
+  backend_logs:

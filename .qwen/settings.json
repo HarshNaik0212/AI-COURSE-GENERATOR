@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(netstat *)",
+      "Bash(findstr *)",
+      "WebFetch(www.reddit.com)"
+    ]
+  },
+  "$version": 3
+}

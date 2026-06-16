@@ -1,0 +1,477 @@
+.container {
+  background: var(--white);
+  border: 3px solid var(--black);
+  border-radius: 0;
+  padding: 12px 14px;
+  margin: 0;
+  box-shadow: none;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* When inside chat message, inherit full width */
+.message .container {
+  max-width: none;
+  width: 100%;
+}
+
+.container.complete {
+  border-color: #00aa00;
+  box-shadow: 2px 2px 0px #00aa00;
+}
+
+.container.failed {
+  border-color: #ff4444;
+  box-shadow: 2px 2px 0px #ff4444;
+}
+
+.container.initializing {
+  border-color: #f59e0b;
+  box-shadow: 2px 2px 0px #f59e0b;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cancelBtn {
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: var(--white);
+  color: #e74c3c;
+  border: 2px solid #e74c3c;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 4px;
+}
+
+.cancelBtn:hover:not(:disabled) {
+  background: #e74c3c;
+  color: var(--white);
+  box-shadow: 2px 2px 0px var(--black);
+  transform: translate(-1px, -1px);
+}
+
+.cancelBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.icon {
+  font-size: 14px;
+  line-height: 1;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  font-weight: bold;
+}
+
+.title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--black);
+  margin: 0;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stage {
+  font-size: 9px;
+  color: #666;
+  margin: 3px 0 0 0;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background: #f0f0f0;
+  border: 2px solid var(--black);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--black);
+  transition: width 0.5s;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.details {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: #666;
+}
+
+.status {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: #f0f0f0;
+}
+
+.statusComplete {
+  background: #00aa00;
+  color: var(--white);
+}
+
+.statusFailed {
+  background: #ff4444;
+  color: var(--white);
+}
+
+.progressPercent {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--black);
+  min-width: 40px;
+  text-align: right;
+}
+
+.successMessage {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #e8f5e9;
+  border: 1px solid #00aa00;
+  border-radius: 4px;
+}
+
+.successMessage p {
+  margin: 0;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.pollingIndicator {
+  font-size: 8px;
+  color: #999;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+}
+
+.indeterminate {
+  position: relative;
+  animation: indeterminate 1.5s infinite linear;
+}
+
+@keyframes indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ========================================
+   RESPONSIVE MEDIA QUERIES
+   ======================================== */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 10px 12px;
+  }
+
+  .header {
+    margin-bottom: 8px;
+  }
+
+  .headerLeft {
+    gap: 8px;
+  }
+
+  .headerRight {
+    gap: 10px;
+  }
+
+  .cancelBtn {
+    padding: 8px 12px;
+    font-size: 9px;
+    min-height: 44px;
+  }
+
+  .icon {
+    font-size: 12px;
+    width: 12px;
+    height: 12px;
+  }
+
+  .title {
+    font-size: 10px;
+    letter-spacing: 0.6px;
+  }
+
+  .stage {
+    font-size: 8px;
+  }
+
+  .progressBar {
+    height: 6px;
+    margin: 6px 0;
+  }
+
+  .footer {
+    margin-top: 6px;
+  }
+
+  .details {
+    font-size: 9px;
+  }
+
+  .status {
+    font-size: 8px;
+    padding: 2px 6px;
+  }
+
+  .progressPercent {
+    font-size: 10px;
+    min-width: 36px;
+  }
+
+  .successMessage {
+    margin-top: 8px;
+    padding: 6px 10px;
+  }
+
+  .successMessage p {
+    font-size: 9px;
+  }
+
+  .pollingIndicator {
+    font-size: 7px;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 8px 10px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 6px;
+    gap: 6px;
+  }
+
+  .headerLeft {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .headerRight {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .cancelBtn {
+    padding: 6px 10px;
+    font-size: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  .icon {
+    font-size: 10px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .title {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .stage {
+    font-size: 7px;
+  }
+
+  .progressBar {
+    height: 5px;
+    margin: 5px 0;
+    border-width: 1px;
+  }
+
+  .progressFill {
+    height: 100%;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+    margin-top: 5px;
+  }
+
+  .details {
+    font-size: 8px;
+  }
+
+  .status {
+    font-size: 7px;
+    padding: 2px 5px;
+    letter-spacing: 0.3px;
+  }
+
+  .progressPercent {
+    font-size: 9px;
+    min-width: 32px;
+  }
+
+  .successMessage {
+    margin-top: 6px;
+    padding: 5px 8px;
+    border-width: 1px;
+  }
+
+  .successMessage p {
+    font-size: 8px;
+  }
+
+  .pollingIndicator {
+    font-size: 6px;
+    margin-top: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 6px 8px;
+    border-width: 2px;
+    box-shadow: 1px 1px 0px var(--black);
+  }
+
+  .container.complete {
+    box-shadow: 1px 1px 0px #00aa00;
+  }
+
+  .container.failed {
+    box-shadow: 1px 1px 0px #ff4444;
+  }
+
+  .container.initializing {
+    box-shadow: 1px 1px 0px #f59e0b;
+  }
+
+  .header {
+    margin-bottom: 5px;
+    gap: 4px;
+  }
+
+  .headerLeft {
+    gap: 5px;
+  }
+
+  .headerRight {
+    gap: 6px;
+  }
+
+  .cancelBtn {
+    padding: 6px 8px;
+    font-size: 7px;
+    letter-spacing: 0.2px;
+    border-width: 1px;
+    min-height: 44px;
+  }
+
+  .icon {
+    font-size: 9px;
+    width: 9px;
+    height: 9px;
+  }
+
+  .title {
+    font-size: 8px;
+    letter-spacing: 0.4px;
+  }
+
+  .stage {
+    font-size: 6px;
+  }
+
+  .progressBar {
+    height: 4px;
+    margin: 4px 0;
+    border-width: 1px;
+    border-radius: 2px;
+  }
+
+  .footer {
+    margin-top: 4px;
+  }
+
+  .details {
+    font-size: 7px;
+  }
+
+  .status {
+    font-size: 6px;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  .progressPercent {
+    font-size: 8px;
+    min-width: 28px;
+  }
+
+  .successMessage {
+    margin-top: 5px;
+    padding: 4px 6px;
+    border-width: 1px;
+    border-radius: 2px;
+  }
+
+  .successMessage p {
+    font-size: 7px;
+  }
+
+  .pollingIndicator {
+    font-size: 5px;
+    margin-top: 2px;
+  }
+}

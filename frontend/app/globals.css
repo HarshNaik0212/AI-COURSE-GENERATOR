@@ -1,0 +1,386 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --black: #000000;
+  --white: #FFFFFF;
+  --yellow: #FFD600;
+  --yellow-light: #FFF176;
+  --gray: #f5f5f5;
+  --accent: #FFD600;
+  --accent-dark: #E6C200;
+  --success: #4CAF50;
+  --warning: #FF9800;
+  --danger: #F44336;
+  --border: 3px solid #000000;
+  --border-thick: 4px solid #000000;
+  --shadow: 5px 5px 0px #000000;
+  --shadow-lg: 8px 8px 0px #000000;
+  --shadow-hover: 10px 10px 0px #000000;
+  --shadow-yellow: 5px 5px 0px #FFD600;
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --transition: all 0.15s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--white);
+  color: var(--black);
+  line-height: 1.5;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ===== RESPONSIVE BASE UTILITIES ===== */
+
+/* Responsive images */
+img, svg, video, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevent text overflow on small screens */
+h1, h2, h3, h4, h5, h6 {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Ensure flexible containers */
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.max-w-full {
+  max-width: 100%;
+}
+
+/* Responsive text scaling */
+@media (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Utility for hiding on mobile */
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .show-mobile {
+    display: none !important;
+  }
+}
+
+/* Container responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 12px;
+  }
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: unset;
+}
+
+input, textarea {
+  font-family: inherit;
+  border: none;
+  outline: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background-color: var(--yellow);
+  color: var(--black);
+}
+
+/* Utility Classes */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.heading {
+  font-family: var(--font-heading);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--white);
+  border-left: 2px solid var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--black);
+}
+
+/* Keyframes */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(-2deg); }
+  25% { transform: rotate(2deg); }
+  50% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== PRINT STYLES — Certificate ===== */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 297mm !important;
+    height: 210mm !important;
+    overflow: hidden !important;
+  }
+
+  /* Hide noise texture */
+  body::before {
+    display: none !important;
+  }
+
+  /* Hide nav, sidebar, etc */
+  nav, header, aside, footer:not(.verificationFooter) {
+    display: none !important;
+  }
+
+  /* Hide everything except certificate preview */
+  .page {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .layout {
+    display: block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide actions panel, stats, verification info panel */
+  .actionsPanel,
+  .statsBreakdown,
+  .verificationInfo {
+    display: none !important;
+  }
+
+  /* Certificate preview takes full page */
+  .certificatePreview {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 297mm !important;
+    height: 210mm !important;
+  }
+
+  #printable-certificate,
+  .certificate {
+    max-width: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    padding: 6mm !important;
+    box-shadow: none !important;
+    border: 3px solid #1a1a1a !important;
+    page-break-inside: avoid;
+    overflow: visible !important;
+  }
+
+  .certificate.bigDemo {
+    max-width: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    transform: none !important;
+  }
+
+  /* Tighten inner spacing */
+  .certificateInner {
+    padding: 6mm 8mm !important;
+    gap: 1mm !important;
+    justify-content: space-between !important;
+  }
+
+  .demoHeader { margin-bottom: 1.5mm !important; }
+  .demoLogo { font-size: 18px !important; letter-spacing: 4px !important; margin-bottom: 1.5mm !important; }
+  .demoAccreditation { font-size: 6px !important; letter-spacing: 3px !important; }
+  .demoTitleSection { margin-bottom: 2.5mm !important; }
+  .demoTitle { font-size: 12px !important; margin-bottom: 2.5mm !important; }
+  .decorativeDivider { height: 1.5px !important; margin-bottom: 2.5mm !important; width: 90px !important; }
+  .ornamentalLine { margin-top: 2.5mm !important; }
+  .lineLeft, .lineRight { height: 1.5px !important; }
+  .lineCenter { width: 4px !important; height: 4px !important; }
+
+  .demoBody { margin-bottom: 2.5mm !important; gap: 0.8mm !important; }
+  .demoCertifyText { font-size: 8px !important; margin-bottom: 1.5mm !important; }
+  .nameContainer { padding: 3mm 12mm !important; margin: 1.5mm 0 !important; }
+  .demoStudentName { font-size: 28px !important; }
+  .demoCompletedText { font-size: 8px !important; margin-bottom: 2.5mm !important; }
+  .demoCourseContainer { margin-bottom: 2.5mm !important; }
+  .demoCourseName { font-size: 16px !important; }
+  .demoCourseBorderLeft, .demoCourseBorderRight { width: 20px !important; height: 2px !important; }
+
+  .achievementBadge { padding: 2mm 6mm !important; margin-top: 1.5mm !important; }
+  .badgeIcon { font-size: 10px !important; }
+  .badgeText { font-size: 6px !important; }
+
+  .demoStatsSection { margin-bottom: 2.5mm !important; }
+  .statsGrid { gap: 3mm !important; }
+  .statBox { padding: 2mm !important; }
+  .demoStatLabel { font-size: 5px !important; }
+  .demoStatValue { font-size: 16px !important; }
+
+  .demoFooter { margin-top: auto !important; }
+  .footerDivider { height: 1.5px !important; margin-bottom: 2.5mm !important; }
+  .footerContent { margin-bottom: 2.5mm !important; gap: 3mm !important; }
+  .footerLeft, .footerCenter { gap: 1.5px !important; }
+  .footerLabel { font-size: 5px !important; }
+  .footerValue { font-size: 7px !important; }
+
+  .sealOuter { width: 36px !important; height: 36px !important; }
+  .sealInner { width: 28px !important; height: 28px !important; }
+  .sealText { font-size: 4px !important; }
+
+  .signatureSection { margin-bottom: 2mm !important; gap: 8mm !important; }
+  .signatureBox { gap: 1.5px !important; }
+  .signatureLine { width: 90px !important; height: 1.5px !important; }
+  .signatureName { font-size: 6.5px !important; }
+  .signatureLabel { font-size: 5px !important; }
+
+  .verificationFooter { margin-top: auto !important; padding: 1mm 2mm !important; border: 1px solid #1a1a1a !important; }
+  .verificationText { font-size: 4px !important; color: #000 !important; font-weight: 700 !important; }
+  .verificationLink { font-size: 4px !important; color: #000 !important; text-decoration: underline !important; font-weight: 700 !important; }
+
+  /* Corner decorations */
+  .cornerDecoration { width: 16px !important; height: 16px !important; }
+  .watermark { font-size: 50px !important; opacity: 0.02 !important; }
+
+  /* Hide lock overlays (for locked cert preview) */
+  .lockOverlayBig,
+  .lockOverlay,
+  .lockOverlayCentered {
+    display: none !important;
+  }
+
+  /* Hide framer-motion wrapper animations */
+  [style*="opacity"] {
+    opacity: 1 !important;
+  }
+}
